@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.hellofx.HelloController"
+            stylesheets="@style.css">
+
+    <!-- =======================
+         TOP : INPUT PANEL
+         ======================= -->
+    <top>
+        <VBox styleClass="card">
+            <Label text="Simulation Setup" styleClass="card-title"/>
+
+            <!-- Row 1 -->
+            <HBox spacing="12">
+                <Label text="Frames"/>
+                <TextField fx:id="framesField" prefWidth="70"/>
+
+                <Label text="Algorithm"/>
+                <ChoiceBox fx:id="algorithmChoice"/>
+                <CheckBox fx:id="enhancedToggle"
+                          text="Enhanced Mode"/>
+
+
+                <Label text="Metric"/>
+                <RadioButton fx:id="faultToggle" text="Faults"/>
+                <RadioButton fx:id="hitToggle" text="Hit Ratio"/>
+            </HBox>
+
+            <!-- Row 2 -->
+            <HBox spacing="12">
+                <Label text="Reference String"/>
+                <TextField fx:id="referenceField" prefWidth="420"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="▶ Run Simulation"
+                        styleClass="primary-btn"
+                        onAction="#runSimulation"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- =======================
+         CENTER : TABLE
+         ======================= -->
+    <center>
+        <VBox styleClass="card" VBox.vgrow="ALWAYS">
+            <Label text="Page Replacement Steps"
+                   styleClass="card-title"/>
+
+            <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="pageCol" text="Page"/>
+                    <TableColumn fx:id="statusCol" text="Status"/>
+                    <TableColumn fx:id="replacedCol" text="Page Replaced"/>
+                    <TableColumn fx:id="framesCol" text="Frames"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <!-- =======================
+         RIGHT : ANALYSIS
+         ======================= -->
+    <right>
+        <VBox spacing="12" prefWidth="420">
+
+            <!-- Chart -->
+            <VBox styleClass="card" VBox.vgrow="ALWAYS">
+                <Label text="Algorithm Comparison"
+                       styleClass="card-title"/>
+
+                <BarChart fx:id="comparisonChart"
+                          VBox.vgrow="ALWAYS"
+                          animated="false">
+                    <xAxis>
+                        <CategoryAxis/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+            <!-- Ranking -->
+            <VBox styleClass="card" prefHeight="160">
+                <Label text="Ranking"
+                       styleClass="card-title"/>
+                <ListView fx:id="rankingList"
+                          VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+        </VBox>
+    </right>
+
+    <!-- =======================
+         BOTTOM : METRICS
+         ======================= -->
+    <bottom>
+        <HBox spacing="20" styleClass="metrics-bar">
+            <Label fx:id="faultsLabel" styleClass="metric"/>
+            <Label fx:id="hitRatioLabel" styleClass="metric"/>
+            <Label fx:id="timeLabel" styleClass="metric"/>
+            <Label fx:id="thrashingLabel" styleClass="warning"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
